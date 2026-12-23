@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Musi być taka sama jak nazwa projektu w Cloudflare.
+  "name": "moj-projekt",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Podglądy zmian z CMS-a. Strona nie ma bazy ani sekretów, więc sekcja jest pusta.
+  "preview_urls": true,
+  "previews": {},
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

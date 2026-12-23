@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Dziennik from '../components/Dziennik.astro';
+import Strona from '../layouts/Strona.astro';
+import { aktualnosci, cechy, pytania } from '../lib/tresc';
+import strona from '../strona.json';
+
+const listaCech = await Promise.all((await cechy()).map(async (c) => ({ tytul: c.data.title, Tresc: (await render(c)).Content })));
+const listaPytan = await Promise.all((await pytania()).map(async (p) => ({ tytul: p.data.title, Tresc: (await render(p)).Content })));
+const najnowsze = (await aktualnosci()).slice(0, 3);
+const cel = strona.przycisk.adres || (strona.email && `mailto:${strona.email}`);
+---
+
+<Strona>
+  <section class="wstep">
+    <h1>{strona.nazwa}</h1>
+    <p>{strona.haslo}</p>
+    {cel && <a class="przycisk" href={cel}>{strona.przycisk.tekst}</a>}
+  </section>
+  <section id="cechy">
+    <h2>O projekcie</h2>
+    <div class="cechy">{listaCech.map(({ tytul, Tresc }) => <article><h3>{tytul}</h3><Tresc /></article>)}</div>
+  </section>
+  {
+    najnowsze.length > 0 && (
+      <section>
+        <h2>Co nowego</h2>
+        <Dziennik wpisy={najnowsze} />
+      </section>
+    )
+  }
+  <section id="pytania">
+    <h2>Pytania i odpowiedzi</h2>
+    {listaPytan.map(({ tytul, Tresc }) => <details><summary>{tytul}</summary><Tresc /></details>)}
+  </section>
+</Strona>

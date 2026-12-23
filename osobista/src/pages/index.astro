@@ -1,0 +1,25 @@
+---
+import Wpisy from '../components/Wpisy.astro';
+import Strona from '../layouts/Strona.astro';
+import { blog } from '../lib/tresc';
+import strona from '../strona.json';
+
+const wpisy = await blog();
+---
+
+<Strona>
+  <section class="wstep">
+    <h1>{strona.nazwa}</h1>
+    <p>{strona.haslo}</p>
+    {strona.email && <a class="przycisk" href={`mailto:${strona.email}`}>Napisz do mnie</a>}
+  </section>
+  {
+    wpisy.length > 0 && (
+      <section>
+        <h2>Ostatnio na blogu</h2>
+        <Wpisy wpisy={wpisy.slice(0, 5)} />
+        {wpisy.length > 5 && <a href="/blog">Wszystkie wpisy</a>}
+      </section>
+    )
+  }
+</Strona>

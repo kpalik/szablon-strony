@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { data } from '../lib/tresc';
+
+interface Props {
+  wpisy: CollectionEntry<'aktualnosci'>[];
+}
+const { wpisy } = Astro.props;
+---
+
+<ul class="dziennik">
+  {
+    wpisy.map((w) => (
+      <li>
+        <time datetime={w.data.date.toISOString()}>{data(w.data.date)}</time>
+        <h3><a href={`/aktualnosci/${w.id}`}>{w.data.title}</a></h3>
+        <p>{w.data.description}</p>
+      </li>
+    ))
+  }
+</ul>

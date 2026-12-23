@@ -1,0 +1,10 @@
+---
+import { getCollection, render } from 'astro:content';
+import Tekst from '../layouts/Tekst.astro';
+
+export const getStaticPaths = async () => (await getCollection('strony')).map((wpis) => ({ params: { id: wpis.id }, props: { wpis } }));
+const { wpis } = Astro.props;
+const { Content } = await render(wpis);
+---
+
+<Tekst title={wpis.data.title} description={wpis.data.description}><Content /></Tekst>

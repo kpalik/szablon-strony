@@ -1,0 +1,41 @@
+---
+import Katalog from '../components/Katalog.astro';
+import Strona from '../layouts/Strona.astro';
+import { aktualnosci, data, oferta } from '../lib/tresc';
+import strona from '../strona.json';
+
+const pozycje = await oferta();
+const najnowsze = (await aktualnosci()).slice(0, 3);
+---
+
+<Strona>
+  <section class="wstep">
+    <h1>{strona.haslo}</h1>
+    {strona.email && <a class="przycisk" href={`mailto:${strona.email}`}>Napisz do nas</a>}
+  </section>
+  {
+    pozycje.length > 0 && (
+      <section>
+        <h2>{strona.katalog}</h2>
+        <Katalog pozycje={pozycje.slice(0, 3)} />
+        {pozycje.length > 3 && <a href="/oferta">Zobacz wszystko</a>}
+      </section>
+    )
+  }
+  {
+    najnowsze.length > 0 && (
+      <section>
+        <h2>Aktualności</h2>
+        <ul class="lista">
+          {najnowsze.map((a) => (
+            <li>
+              <time datetime={a.data.date.toISOString()}>{data(a.data.date)}</time>
+              <h3><a href={`/aktualnosci/${a.id}`}>{a.data.title}</a></h3>
+              <p>{a.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Strona>

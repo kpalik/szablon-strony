@@ -1,0 +1,23 @@
+---
+import Katalog from '../../components/Katalog.astro';
+import Strona from '../../layouts/Strona.astro';
+import { oferta } from '../../lib/tresc';
+import strona from '../../strona.json';
+
+const pozycje = await oferta();
+const kategorie = [...new Set(pozycje.map((p) => p.data.kategoria))];
+---
+
+<Strona title={strona.katalog}>
+  <section>
+    <h1>{strona.katalog}</h1>
+    {
+      kategorie.map((k) => (
+        <>
+          {k && <h2>{k}</h2>}
+          <Katalog pozycje={pozycje.filter((p) => p.data.kategoria === k)} />
+        </>
+      ))
+    }
+  </section>
+</Strona>

@@ -1,0 +1,42 @@
+:root {
+  --tlo: #ffffff;
+  --tekst: #23202a;
+  --cichy: #676172;
+  --akcent: #7a2e5d;
+  --linia: #e6e2ea;
+  --pismo: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+  --naglowki: var(--pismo);
+  --szer: 44rem;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--tlo); color: var(--tekst); font: 1.0625rem/1.65 var(--pismo); }
+a { color: var(--akcent); text-underline-offset: 0.2em; }
+h1, h2, h3 { font-family: var(--naglowki); line-height: 1.2; text-wrap: balance; overflow-wrap: break-word; }
+h2 { font-size: 1.6rem; margin: 0 0 1rem; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--akcent); outline-offset: 3px; }
+.gora, main, footer { max-width: var(--szer); margin: auto; padding-inline: 1.25rem; }
+.gora { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem; }
+.gora nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.gora a { text-decoration: none; padding-block: 0.35rem; }
+.nazwa { font: 700 1.2rem var(--naglowki); color: var(--tekst); }
+time { color: var(--cichy); font-size: 0.95rem; }
+.tekst { max-width: 42rem; margin: auto; padding-block: 3rem 5rem; }
+footer { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 2rem; border-top: 1px solid var(--linia); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body { font-size: 1.125rem; }
+h1 { font-size: clamp(2.1rem, 6vw, 3rem); font-weight: 600; margin: 0 0 1rem; }
+section { padding-block: 2rem; }
+.wstep { padding-block: clamp(2.5rem, 9vw, 5rem) 2rem; }
+.wstep p { font-size: 1.35rem; line-height: 1.5; margin: 0 0 1.5rem; color: var(--cichy); }
+.wpisy { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.wpisy li { padding-block: 1.5rem; border-top: 1px solid var(--linia); }
+.wpisy :is(h2, h3) { font-size: 1.4rem; margin: 0.15rem 0 0.35rem; }
+.wpisy h2 a, .wpisy h3 a { color: var(--tekst); text-decoration-color: var(--linia); }
+.wpisy :is(h2, h3) a:hover { color: var(--akcent); }
+.wpisy p { margin: 0; color: var(--cichy); }
+.tagi { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--linia); }
+.przycisk { color: var(--akcent); }

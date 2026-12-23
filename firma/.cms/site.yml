@@ -1,0 +1,37 @@
+# Umowa między stroną a CMS-em: jakie są typy treści i które pola CMS może zmieniać.
+# Zmiana pól wymaga też zmiany w src/content.config.ts.
+katalog: src/content
+obrazki: src/assets
+
+typy:
+  oferta:
+    nazwa: Produkt lub usługa
+    katalog: src/content/oferta
+    uwagi: 'Adres: /oferta/<nazwa>. Katalog grupuje pozycje według pola „kategoria”: wpisuj ją zawsze tak samo. Kolejność według pola „kolejnosc”, np. 01, 02; trzy pierwsze są też na stronie głównej. Cena to tekst, np. „od 200 zł”. Bez niej cena się nie pokaże.'
+    pola:
+      title: { typ: tekst, wymagane: true }
+      description: { typ: tekst, wymagane: true }
+      kategoria: { typ: tekst }
+      cena: { typ: tekst }
+      kolejnosc: { typ: tekst }
+      cover: { typ: obrazek }
+
+  aktualnosci:
+    nazwa: Aktualność
+    katalog: src/content/aktualnosci
+    pole_daty: date
+    uwagi: 'Adres: /aktualnosci/<nazwa>. Po publikacji wpis od razu jest widoczny.'
+    pola:
+      title: { typ: tekst, wymagane: true }
+      description: { typ: tekst, wymagane: true }
+      date: { typ: data, wymagane: true }
+      cover: { typ: obrazek }
+
+  strony:
+    nazwa: Podstrona
+    katalog: src/content/strony
+    uwagi: 'Adres: /<nazwa>. Podstrona pojawia się w menu, gdy ma pole „menu”.'
+    pola:
+      title: { typ: tekst, wymagane: true }
+      description: { typ: tekst, wymagane: true }
+      menu: { typ: tekst }

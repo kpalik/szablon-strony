@@ -1,0 +1,46 @@
+:root {
+  --tlo: #f3f6fb;
+  --tekst: #0f1b33;
+  --cichy: #4b5872;
+  --akcent: #1f4fd8;
+  --linia: #cfd8e8;
+  --pismo: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --naglowki: 'Avenir Next', Avenir, 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --szer: 64rem;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--tlo); color: var(--tekst); font: 1.0625rem/1.65 var(--pismo); }
+a { color: var(--akcent); text-underline-offset: 0.2em; }
+h1, h2, h3 { font-family: var(--naglowki); line-height: 1.2; text-wrap: balance; overflow-wrap: break-word; }
+h2 { font-size: 1.6rem; margin: 0 0 1rem; }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--akcent); outline-offset: 3px; }
+.gora, main, footer { max-width: var(--szer); margin: auto; padding-inline: 1.25rem; }
+.gora { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem; }
+.gora nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.gora a { text-decoration: none; padding-block: 0.35rem; }
+.nazwa { font: 700 1.2rem var(--naglowki); color: var(--tekst); }
+time { color: var(--cichy); font-size: 0.95rem; }
+.tekst { max-width: 42rem; margin: auto; padding-block: 3rem 5rem; }
+footer { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 2rem; border-top: 1px solid var(--linia); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 1.25rem; }
+.tekst h1 { font-size: clamp(2rem, 5vw, 3rem); }
+section { padding-block: 3rem; }
+section > h2 { font-size: 2rem; letter-spacing: -0.02em; }
+.wstep { padding-block: clamp(3.5rem, 11vw, 8rem); }
+.wstep p { max-width: 38rem; font-size: 1.35rem; line-height: 1.45; margin: 0 0 2rem; color: var(--cichy); }
+.przycisk { display: inline-block; padding: 0.9rem 1.75rem; border-radius: 9rem; background: var(--akcent); color: #fff; text-decoration: none; font-weight: 700; }
+.cechy { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 2rem 3rem; }
+.cechy h3 { font-size: 1.35rem; margin: 0 0 0.35rem; }
+.cechy :is(p, div) { margin: 0; color: var(--cichy); }
+.dziennik { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.dziennik li { display: grid; grid-template-columns: 11rem 1fr; gap: 0 2rem; padding-block: 1.25rem; border-top: 1px solid var(--linia); }
+.dziennik :is(h2, h3) { font-size: 1.2rem; margin: 0; }
+.dziennik p { grid-column: 2; margin: 0.25rem 0 0; color: var(--cichy); }
+details { border-top: 1px solid var(--linia); max-width: 46rem; }
+summary { cursor: pointer; padding-block: 1rem; font-weight: 600; font-size: 1.1rem; }
+@media (max-width: 40rem) { .dziennik li { grid-template-columns: 1fr; } .dziennik p { grid-column: 1; } }

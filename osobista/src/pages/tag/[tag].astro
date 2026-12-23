@@ -1,0 +1,19 @@
+---
+import Wpisy from '../../components/Wpisy.astro';
+import Strona from '../../layouts/Strona.astro';
+import { adresTagu, blog } from '../../lib/tresc';
+
+export const getStaticPaths = async () => {
+  const wpisy = await blog();
+  const tagi = new Map(wpisy.flatMap((w) => w.data.tags.map((t) => [adresTagu(t), t] as const)));
+  return [...tagi].map(([tag, nazwa]) => ({ params: { tag }, props: { nazwa, wpisy: wpisy.filter((w) => w.data.tags.some((t) => adresTagu(t) === tag)) } }));
+};
+const { nazwa, wpisy } = Astro.props;
+---
+
+<Strona title={nazwa}>
+  <section>
+    <h1>{nazwa}</h1>
+    <Wpisy wpisy={wpisy} />
+  </section>
+</Strona>

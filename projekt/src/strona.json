@@ -1,0 +1,12 @@
+{
+  "szablon": "projekt",
+  "nazwa": "Nazwa projektu",
+  "haslo": "Jedno zdanie o tym, co to jest i komu pomaga.",
+  "opis": "Krótki opis strony, który pokaże się w wynikach wyszukiwania.",
+  "przycisk": {
+    "tekst": "Napisz do nas",
+    "adres": ""
+  },
+  "email": "kontakt@example.com",
+  "telefon": ""
+}

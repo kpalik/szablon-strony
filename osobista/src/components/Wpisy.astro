@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { data } from '../lib/tresc';
+
+interface Props {
+  wpisy: CollectionEntry<'blog'>[];
+}
+const { wpisy } = Astro.props;
+---
+
+<ul class="wpisy">
+  {
+    wpisy.map((w) => (
+      <li>
+        <time datetime={w.data.date.toISOString()}>{data(w.data.date)}</time>
+        <h3><a href={`/blog/${w.id}`}>{w.data.title}</a></h3>
+        <p>{w.data.description}</p>
+      </li>
+    ))
+  }
+</ul>

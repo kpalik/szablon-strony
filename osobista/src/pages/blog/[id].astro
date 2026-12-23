@@ -1,0 +1,15 @@
+---
+import { render } from 'astro:content';
+import Tekst from '../../layouts/Tekst.astro';
+import { adresTagu, blog, data } from '../../lib/tresc';
+
+export const getStaticPaths = async () => (await blog()).map((wpis) => ({ params: { id: wpis.id }, props: { wpis } }));
+const { wpis } = Astro.props;
+const { Content } = await render(wpis);
+---
+
+<Tekst title={wpis.data.title} description={wpis.data.description} cover={wpis.data.cover}>
+  <time slot="nad" datetime={wpis.data.date.toISOString()}>{data(wpis.data.date)}</time>
+  <Content />
+  {wpis.data.tags.length > 0 && <nav class="tagi" aria-label="Tagi">{wpis.data.tags.map((t) => <a href={`/tag/${adresTagu(t)}`}>{t}</a>)}</nav>}
+</Tekst>

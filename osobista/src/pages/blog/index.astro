@@ -1,0 +1,12 @@
+---
+import Wpisy from '../../components/Wpisy.astro';
+import Strona from '../../layouts/Strona.astro';
+import { blog } from '../../lib/tresc';
+---
+
+<Strona title="Blog">
+  <section>
+    <h1>Blog</h1>
+    <Wpisy wpisy={await blog()} />
+  </section>
+</Strona>

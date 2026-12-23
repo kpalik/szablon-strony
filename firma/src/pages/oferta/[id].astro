@@ -1,0 +1,17 @@
+---
+import { render } from 'astro:content';
+import Tekst from '../../layouts/Tekst.astro';
+import { oferta } from '../../lib/tresc';
+import strona from '../../strona.json';
+
+export const getStaticPaths = async () => (await oferta()).map((wpis) => ({ params: { id: wpis.id }, props: { wpis } }));
+const { wpis } = Astro.props;
+const { Content } = await render(wpis);
+---
+
+<Tekst title={wpis.data.title} description={wpis.data.description} cover={wpis.data.cover}>
+  <a slot="nad" href="/oferta">{strona.katalog}</a>
+  {wpis.data.cena && <p class="cena-wpisu">{wpis.data.cena}</p>}
+  <Content />
+  {strona.email && <p><a class="przycisk" href={`mailto:${strona.email}?subject=${encodeURIComponent(wpis.data.title)}`}>Zapytaj o szczegóły</a></p>}
+</Tekst>

@@ -1,0 +1,12 @@
+---
+import Dziennik from '../../components/Dziennik.astro';
+import Strona from '../../layouts/Strona.astro';
+import { aktualnosci } from '../../lib/tresc';
+---
+
+<Strona title="Aktualności">
+  <section>
+    <h1>Aktualności</h1>
+    <Dziennik wpisy={await aktualnosci()} />
+  </section>
+</Strona>
