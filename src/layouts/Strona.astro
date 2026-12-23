@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import strona from '../strona.json';
+import '../styl.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = strona.opis } = Astro.props;
+const podstrony = (await getCollection('strony')).filter((s) => s.data.menu);
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title ? `${title} | ${strona.nazwa}` : strona.nazwa}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title ?? strona.nazwa} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="gora">
+      <a class="nazwa" href="/">{strona.nazwa}</a>
+      <nav aria-label="Menu">
+        <a href="/#uslugi">Usługi</a>
+        <a href="/aktualnosci">Aktualności</a>
+        {podstrony.map((s) => <a href={`/${s.id}`}>{s.data.menu}</a>)}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <strong>{strona.nazwa}</strong>
+      <a href={`mailto:${strona.email}`}>{strona.email}</a>
+      {strona.telefon && <a href={`tel:${strona.telefon.replaceAll(' ', '')}`}>{strona.telefon}</a>}
+    </footer>
+  </body>
+</html>

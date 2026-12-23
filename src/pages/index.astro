@@ -1,0 +1,41 @@
+---
+import Strona from '../layouts/Strona.astro';
+import { aktualnosci, data, uslugi } from '../lib/tresc';
+import strona from '../strona.json';
+
+const najnowsze = (await aktualnosci()).slice(0, 3);
+---
+
+<Strona>
+  <section class="wstep">
+    <h1>{strona.haslo}</h1>
+    <a class="przycisk" href={`mailto:${strona.email}`}>Napisz do nas</a>
+  </section>
+  <section id="uslugi">
+    <h2>Usługi</h2>
+    <ul class="lista">
+      {
+        (await uslugi()).map((u) => (
+          <li>
+            <h3><a href={`/uslugi/${u.id}`}>{u.data.title}</a></h3>
+            <p>{u.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <section>
+    <h2>Aktualności</h2>
+    <ul class="lista">
+      {
+        najnowsze.map((a) => (
+          <li>
+            <time datetime={a.data.date.toISOString()}>{data(a.data.date)}</time>
+            <h3><a href={`/aktualnosci/${a.id}`}>{a.data.title}</a></h3>
+            <p>{a.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Strona>

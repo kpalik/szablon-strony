@@ -1,0 +1,21 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Strona from './Strona.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  cover?: ImageMetadata;
+}
+const { title, description, cover } = Astro.props;
+---
+
+<Strona title={title} description={description}>
+  <article class="tekst">
+    <slot name="nad" />
+    <h1>{title}</h1>
+    {cover && <Image src={cover} alt="" width={1400} loading="eager" />}
+    <slot />
+  </article>
+</Strona>

@@ -1,0 +1,21 @@
+---
+import Strona from '../../layouts/Strona.astro';
+import { aktualnosci, data } from '../../lib/tresc';
+---
+
+<Strona title="Aktualności">
+  <section>
+    <h1>Aktualności</h1>
+    <ul class="lista">
+      {
+        (await aktualnosci()).map((a) => (
+          <li>
+            <time datetime={a.data.date.toISOString()}>{data(a.data.date)}</time>
+            <h2><a href={`/aktualnosci/${a.id}`}>{a.data.title}</a></h2>
+            <p>{a.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Strona>
